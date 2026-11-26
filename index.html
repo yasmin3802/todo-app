@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Set the saved (or system) theme before the page paints, to avoid a flash -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("todo-theme");
+        } catch (error) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+
+    <title>Frontend Mentor | Todo app</title>
+  </head>
+  <body>
+    <!-- Decorative mountain / city background -->
+    <div class="hero" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="app__header">
+        <h1 class="app__title">Todo</h1>
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <img id="theme-icon" src="./images/icon-moon.svg" alt="" width="26" height="26" />
+        </button>
+      </header>
+
+      <!-- New todo -->
+      <form class="new-todo" id="new-todo-form">
+        <span class="new-todo__circle" aria-hidden="true"></span>
+        <label class="sr-only" for="new-todo">New todo</label>
+        <input
+          class="new-todo__input"
+          id="new-todo"
+          type="text"
+          placeholder="Create a new todo…"
+          autocomplete="off"
+          maxlength="200"
+        />
+      </form>
+
+      <!-- List + footer controls -->
+      <section class="panel" aria-label="Your todos">
+        <ul class="list" id="todo-list"></ul>
+
+        <p class="count" id="count"></p>
+
+        <nav class="filters" aria-label="Filter todos">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button class="filter" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </nav>
+
+        <button class="clear" id="clear-completed" type="button">Clear Completed</button>
+      </section>
+
+      <p class="hint">
+        Drag and drop to reorder list
+        <span class="sr-only">
+          Keyboard: focus a todo and press Alt with the up or down arrow key to move it.
+        </span>
+      </p>
+
+      <!-- Announces actions (added, deleted, moved) to screen readers -->
+      <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="#">Yasmin Sherefa</a>.
+    </footer>
+  </body>
+</html>
