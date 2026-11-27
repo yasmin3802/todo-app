@@ -6,6 +6,7 @@
 /* ---------- Design tokens (from style-guide.md) ---------- */
 :root {
   --blue: hsl(220, 98%, 61%);
+  --blue-text: hsl(220, 98%, 55%);          /* darker blue for TEXT, passes 4.5:1 on white */
   --check-from: hsl(192, 100%, 67%);
   --check-to: hsl(280, 87%, 65%);
 
@@ -14,14 +15,16 @@
 
   /* Light theme (default) */
   --bg: hsl(0, 0%, 98%);
-  --card: hsl(0, 0%, 100%);
+  --white: hsl(0, 0%, 100%);
+  --card: var(--white);
   --text: hsl(235, 19%, 35%);
-  --text-done: hsl(233, 11%, 84%);
-  --muted: hsl(236, 9%, 61%);
+  --text-done: hsl(233, 11%, 50%);
+  --muted: hsl(236, 9%, 44%);
   --hover: hsl(235, 19%, 35%);
   --border: hsl(236, 33%, 92%);
   --circle: hsl(233, 11%, 84%);
   --shadow: hsla(236, 9%, 61%, 0.35);
+  --link: hsl(228, 45%, 44%);
   --hero-mobile: url("./images/bg-mobile-light.jpg");
   --hero-desktop: url("./images/bg-desktop-light.jpg");
 
@@ -32,12 +35,14 @@
   --bg: hsl(235, 21%, 11%);
   --card: hsl(235, 24%, 19%);
   --text: hsl(234, 39%, 85%);
-  --text-done: hsl(233, 14%, 35%);
-  --muted: hsl(235, 16%, 43%);
+  --text-done: hsl(233, 14%, 60%);
+  --blue-text: hsl(220, 98%, 68%);
+  --muted: hsl(235, 16%, 62%);
   --hover: hsl(236, 33%, 92%);
   --border: hsl(237, 14%, 26%);
   --circle: hsl(237, 14%, 26%);
   --shadow: hsla(0, 0%, 0%, 0.5);
+  --link: hsl(228, 70%, 75%);
   --hero-mobile: url("./images/bg-mobile-dark.jpg");
   --hero-desktop: url("./images/bg-desktop-dark.jpg");
 
@@ -81,9 +86,9 @@ button {
 /* Visible to screen readers only */
 .sr-only {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  margin: -0.0625rem;
   padding: 0;
   overflow: hidden;
   clip-path: inset(50%);
@@ -133,7 +138,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 2rem;
+  margin-block-end: 2rem;
 }
 
 .app__title {
@@ -142,7 +147,7 @@ body {
   letter-spacing: 0.4em;
   line-height: 1;
   text-transform: uppercase;
-  color: hsl(0, 0%, 100%);
+  color: var(--white);
 }
 
 .theme-toggle {
@@ -164,7 +169,7 @@ body {
   align-items: center;
   gap: 0.75rem;
   height: 3rem;
-  margin-bottom: 1rem;
+  margin-block-end: 1rem;
   padding-inline: 1.25rem;
   background-color: var(--card);
   border-radius: var(--radius);
@@ -243,7 +248,7 @@ body {
   display: flex;
   justify-content: center;
   gap: 1.125rem;
-  margin-top: 1rem;
+  margin-block-start: 1rem;
   padding: 0.875rem;
   background-color: var(--card);
   border-radius: var(--radius);
@@ -264,7 +269,7 @@ body {
 }
 
 .filter.is-active {
-  color: var(--blue);
+  color: var(--blue-text);
 }
 
 /* ---------- Todo items ---------- */
@@ -272,7 +277,7 @@ body {
   position: relative;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--border);
+  border-block-end: 1px solid var(--border);
 }
 
 .todo__label {
@@ -281,15 +286,16 @@ body {
   align-items: center;
   gap: 0.75rem;
   min-width: 0;
-  padding: 1rem 0 1rem 1.25rem;
+  padding-block: 1rem;
+  padding-inline: 1.25rem 0;
   cursor: pointer;
 }
 
 /* The real checkbox stays in the page (for keyboard + screen readers) but is hidden */
 .todo__input {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: 0.0625rem;
+  height: 0.0625rem;
   opacity: 0;
 }
 
@@ -354,7 +360,7 @@ body {
   padding: 1.25rem;
   text-align: center;
   color: var(--muted);
-  border-bottom: 1px solid var(--border);
+  border-block-end: 1px solid var(--border);
 }
 
 /* Drag and drop feedback */
@@ -372,7 +378,7 @@ body {
 
 /* ---------- Hint + attribution ---------- */
 .hint {
-  margin-top: 2.5rem;
+  margin-block-start: 2.5rem;
   text-align: center;
   color: var(--muted);
 }
@@ -386,11 +392,7 @@ body {
 }
 
 .attribution a {
-  color: hsl(228, 45%, 44%);
-}
-
-:root[data-theme="dark"] .attribution a {
-  color: hsl(228, 70%, 75%);
+  color: var(--link);
 }
 
 /* ---------- Motion: only for people who haven't asked for less ---------- */
@@ -421,7 +423,7 @@ body {
   }
 
   .app__header {
-    margin-bottom: 3rem;
+    margin-block-end: 3rem;
   }
 
   .app__title {
@@ -437,7 +439,7 @@ body {
   .new-todo {
     gap: 1.5rem;
     height: 4rem;
-    margin-bottom: 1.5rem;
+    margin-block-end: 1.5rem;
     padding-inline: 1.5rem;
   }
 
@@ -488,7 +490,7 @@ body {
   }
 
   .filters {
-    margin-top: 0;
+    margin-block-start: 0;
     padding: 0;
     gap: 1.25rem;
     align-items: center;
@@ -496,7 +498,8 @@ body {
 
   .todo__label {
     gap: 1.5rem;
-    padding: 1.25rem 0 1.25rem 1.5rem;
+    padding-block: 1.25rem;
+    padding-inline: 1.5rem 0;
   }
 
   .todo__tick {
@@ -509,7 +512,7 @@ body {
   }
 
   .hint {
-    margin-top: 3rem;
+    margin-block-start: 3rem;
   }
 }
 

@@ -56,7 +56,7 @@ function loadTodos() {
   let raw = null;
   try {
     raw = localStorage.getItem(TODOS_KEY);
-  } catch (error) {
+  } catch {
     return seedTodos();            // storage blocked: start with the sample list
   }
 
@@ -65,7 +65,7 @@ function loadTodos() {
   try {
     const data = JSON.parse(raw);
     return Array.isArray(data) ? data.filter(isValidTodo) : [];
-  } catch (error) {
+  } catch {
     return [];
   }
 }
@@ -73,7 +73,7 @@ function loadTodos() {
 function saveTodos() {
   try {
     localStorage.setItem(TODOS_KEY, JSON.stringify(todos));
-  } catch (error) {
+  } catch {
     /* storage full or blocked: the app still works, it just won't remember */
   }
 }
@@ -260,7 +260,7 @@ themeToggle.addEventListener("click", () => {
   applyTheme(next);
   try {
     localStorage.setItem(THEME_KEY, next);
-  } catch (error) {
+  } catch {
     /* ignore: the theme just won't be remembered */
   }
 });
